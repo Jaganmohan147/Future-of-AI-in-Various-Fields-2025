@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Future of AI in Various Fields — 2025</title>
+
+<!-- SheetJS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* Dark glass theme */
+body { margin:0; font-family: Arial, sans-serif; color:#fff; background: url('https://images.unsplash.com/photo-1526378722484-bd91ca387e72?q=80&w=1920&auto=format&fit=crop') no-repeat center/cover; display:flex; min-height:100vh; flex-direction:column; }
+header{ background:rgba(0,0,0,0.85); padding:12px 48px; text-align:center; font-size:1.5em; font-weight:700; position:relative; }
+.container{ flex:1; display:flex; }
+nav{ width:260px; background:rgba(0,0,0,0.9); padding-top:20px; transition:transform .3s ease; }
+nav a{ display:block; padding:12px 16px; color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.08); }
+nav a:hover{ background:rgba(255,255,255,0.12); }
+main{ flex:1; padding:20px; background:rgba(0,0,0,0.6); overflow-y:auto; }
+section{ display:none; animation:fadeIn .5s ease; }
+section.active{ display:block; }
+.card{ background:rgba(255,255,255,0.12); padding:18px; margin-bottom:18px; border-radius:12px; }
+footer{ background:rgba(0,0,0,0.9); text-align:center; padding:10px; font-size:.9em; color:#ccc; }
+.burger{ display:none; position:absolute; left:12px; top:12px; cursor:pointer; font-size:24px; }
+@media(max-width: 768px){ nav{ position:fixed; top:0; left:0; height:100%; transform:translateX(-100%); z-index:100; } nav.active{ transform:translateX(0); } .burger{ display:block; } .container{ flex-direction:column; } }
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+
+:root{ --glass:rgba(255,255,255,0.08); --accent:#7cf6ff; --good:#00ff88; --muted:#dfeef0; --radius:12px; }
+.graph-header{ background:linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,.5)); padding:14px 18px; display:flex; align-items:center; gap:12px; border-radius:12px; }
+.logo{ width:44px; height:44px; border-radius:8px; background:linear-gradient(135deg, var(--accent), #3bc8ff); display:flex; align-items:center; justify-content:center; font-weight:800; color:#07131a; }
+.graph-header h1{ font-size:18px; margin:0; letter-spacing:.2px; }
+.small{ font-size:12px; color:#cfe7f5; }
+.top-actions{ margin-left:auto; display:flex; gap:10px; align-items:center; }
+.btn{ background:var(--good); color:#04110a; padding:8px 12px; border-radius:10px; border:none; cursor:pointer; font-weight:700; }
+.btn.ghost{ background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.12); }
+.graph-main{ padding:18px; display:grid; grid-template-columns: 300px 1fr; gap:18px; }
+.sidebar{ background:var(--glass); padding:14px; border-radius:var(--radius); }
+.sidebar h3{ margin:0 0 10px 0; font-size:14px; color:var(--muted); }
+select, input[type="date"]{ width:100%; padding:8px; border-radius:8px; background:rgba(10,10,10,0.35); color:var(--muted); font-size:13px; border:1px solid rgba(255,255,255,0.12); }
+.content{ display:flex; flex-direction:column; gap:18px; }
+.graph-card{ background:rgba(255,255,255,0.06); border-radius:var(--radius); padding:14px; }
+.charts-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; }
+.full{ grid-column:1 / -1; }
+canvas{ background:transparent; border-radius:8px; }
+.chart-wrap{ height:320px; }
+
+.notice{ font-size:12px; color:#cfe7f5; }
+</style>
+</head>
+<body>
+<header>
+  <span class="burger" onclick="toggleMenu()">☰</span>
+  Future of AI in Various Fields — 2025
+</header>
+
+<div class="container">
+  <nav id="sidebar">
+    <a href="#" onclick="showSection('abstract')">Abstract</a>
+    <a href="#" onclick="showSection('introduction')">Introduction</a>
+    <a href="#" onclick="showSection('technology')">Technology</a>
+    <a href="#" onclick="showSection('existing')">Existing System</a>
+    <a href="#" onclick="showSection('proposed')">Proposed System</a>
+    <a href="#" onclick="showSection('analysis')">Analysis</a>
+    <a href="#" onclick="showSection('team')">Team Members</a>
+  </nav>
+
+  <main>
+    <section id="abstract" class="active">
+      <div class="card"><h2>Abstract</h2>
+        <p>This project explores how Artificial Intelligence is evolving across sectors in 2025. It visualizes adoption, investment, and readiness levels by sector, and lets you upload your own Excel data to analyze future AI trajectories.</p>
+      </div>
+    </section>
+
+    <section id="introduction">
+      <div class="card"><h2>Introduction</h2>
+        <p>AI is shifting from experimental pilots to production at scale. Organizations need a simple way to observe sector-wise adoption and investment patterns to plan roadmaps for safe and impactful AI deployment.</p>
+      </div>
+    </section>
+
+    <section id="technology">
+      <div class="card"><h2>Technology</h2>
+        <p>Built with HTML, CSS, and JavaScript. <strong>Chart.js</strong> renders the charts and <strong>SheetJS</strong> parses Excel files. No backend required—everything runs in the browser.</p>
+      </div>
+    </section>
+
+    <section id="existing">
+      <div class="card"><h2>Existing System</h2>
+        <p>Most sectoral AI reports are static PDFs. They lack interactive filtering and consolidated views across dates, sectors, and metrics (adoption, investments, readiness).</p>
+      </div>
+    </section>
+
+    <section id="proposed">
+      <div class="card"><h2>Proposed System</h2>
+        <p>The proposed dashboard turns raw spreadsheets into interactive insights. Users can filter by sector and date range, then view adoption trends, investment flows, and readiness scores with a single click.</p>
+      </div>
+    </section>
+
+    <section id="analysis">
+      <div class="graph-header">
+        <div class="brand" style="display:flex; gap:12px; align-items:center;">
+          <div class="logo">AI</div>
+          <div>
+            <h1>AI Outlook — Automatic Graphs</h1>
+            <div class="small">Upload Excel → Visualize charts (adoption, investment, readiness)</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="btn" id="demoBtn">Load Demo Data</button>
+          <label class="btn ghost" for="fileInput">Choose Excel file</label>
+          <input id="fileInput" type="file" accept=".xlsx,.xls" style="display:none">
+        </div>
+      </div>
+
+      <div class="graph-main">
+        <aside class="sidebar">
+          <h3>Controls</h3>
+          <label>Select Sector</label>
+          <select id="sectorSelect"><option value="__all__">All sectors</option></select>
+          <label style="margin-top:8px;">Date range</label>
+          <input type="date" id="startDate">
+          <input type="date" id="endDate" style="margin-top:8px;">
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button class="btn" id="applyBtn">Apply</button>
+            <button class="btn ghost" id="resetBtn">Reset</button>
+          </div>
+          <p class="notice" style="margin-top:10px;">Expected columns in Excel (case-insensitive): <em>date, sector, adoption, investment, readiness, usecase</em>.</p>
+        </aside>
+
+        <section class="content">
+          <div class="graph-card">
+            <strong>Dataset summary:</strong>
+            <span id="summaryText">No dataset loaded</span>
+          </div>
+          <div class="graph-card charts-grid">
+            <div class="chart-wrap"><canvas id="adoptionChart"></canvas></div>
+            <div class="chart-wrap"><canvas id="investmentChart"></canvas></div>
+            <div class="full chart-wrap"><canvas id="sectorShareChart"></canvas></div>
+          </div>
+          <div class="graph-card charts-grid">
+            <div class="chart-wrap"><canvas id="readinessChart"></canvas></div>
+            <div class="chart-wrap"><canvas id="usecaseChart"></canvas></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="card"><h2>Team Members</h2>
+        <ul>
+          <li>Ontipuli Siva Naga Chinna - Y237258037</li>
+  <li>Abdul Moin - Y237258001</li>
+  <li>Abdul Saleem - Y237258002</li>
+  <li>Arepu Bala Naga Lalitha - Y237258004</li>
+  <li>Addala Siva Parvathi - Y237258003</li>
+  <li>Balina Revathi - Y237258006</li>
+  <li>Bandi Sukeerthi - Y237258007</li>
+  <li>Bhimavarapu Lalitha - Y237258008</li>
+  <li>Bommatula Rakesh Varama - Y237258009</li>
+  <li>Buragadda Yashoda Madhavi - Y237258010</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>This project Designed by B.com(CA) students 2025-2026 under gudiance of K.jagan mohan sir
+</footer>
+
+<script>
+function showSection(id){ document.querySelectorAll('section').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); if(window.innerWidth<=768) toggleMenu(); }
+function toggleMenu(){ document.getElementById('sidebar').classList.toggle('active'); }
+
+/* ---------------- Demo dataset ---------------- */
+const demoData = [
+  // date, sector, adoption(%), investment(million USD), readiness(0-100), usecase
+  { date:'2025-01-01', sector:'Healthcare', adoption:62, investment:180, readiness:74, usecase:'Diagnostics' },
+  { date:'2025-01-01', sector:'Finance',    adoption:70, investment:220, readiness:81, usecase:'Fraud Detection' },
+  { date:'2025-01-01', sector:'Education',  adoption:48, investment:95,  readiness:66, usecase:'Adaptive Learning' },
+  { date:'2025-01-01', sector:'Manufacturing', adoption:55, investment:140, readiness:72, usecase:'Predictive Maintenance' },
+  { date:'2025-01-01', sector:'Retail',     adoption:58, investment:120, readiness:69, usecase:'Personalization' },
+  { date:'2025-01-01', sector:'Agriculture',adoption:44, investment:80,  readiness:61, usecase:'Crop Analytics' },
+
+  { date:'2025-01-02', sector:'Healthcare', adoption:63, investment:190, readiness:75, usecase:'Diagnostics' },
+  { date:'2025-01-02', sector:'Finance',    adoption:72, investment:230, readiness:82, usecase:'Fraud Detection' },
+  { date:'2025-01-02', sector:'Education',  adoption:49, investment:100, readiness:67, usecase:'Adaptive Learning' },
+  { date:'2025-01-02', sector:'Manufacturing', adoption:56, investment:150, readiness:73, usecase:'Predictive Maintenance' },
+  { date:'2025-01-02', sector:'Retail',     adoption:59, investment:130, readiness:70, usecase:'Personalization' },
+  { date:'2025-01-02', sector:'Agriculture',adoption:45, investment:85,  readiness:62, usecase:'Crop Analytics' },
+
+  { date:'2025-01-03', sector:'Healthcare', adoption:65, investment:200, readiness:76, usecase:'Diagnostics' },
+  { date:'2025-01-03', sector:'Finance',    adoption:73, investment:240, readiness:83, usecase:'Fraud Detection' },
+  { date:'2025-01-03', sector:'Education',  adoption:51, investment:110, readiness:68, usecase:'Adaptive Learning' },
+  { date:'2025-01-03', sector:'Manufacturing', adoption:58, investment:160, readiness:74, usecase:'Predictive Maintenance' },
+  { date:'2025-01-03', sector:'Retail',     adoption:60, investment:135, readiness:71, usecase:'Personalization' },
+  { date:'2025-01-03', sector:'Agriculture',adoption:47, investment:90,  readiness:63, usecase:'Crop Analytics' },
+];
+
+let currentData = []; // full dataset
+let charts = { adoption:null, investment:null, sectorShare:null, readiness:null, usecase:null };
+
+/* ---------- Helpers ---------- */
+const toDate = d => new Date(d);
+const fmtDate = d => new Date(d).toISOString().slice(0,10);
+
+function setDateBounds(data){
+  if(!data.length){ startDate.value=''; endDate.value=''; return; }
+  const dates = data.map(d=>toDate(d.date));
+  const min = new Date(Math.min.apply(null, dates));
+  const max = new Date(Math.max.apply(null, dates));
+  startDate.value = fmtDate(min); endDate.value = fmtDate(max);
+  startDate.min = fmtDate(min); startDate.max = fmtDate(max);
+  endDate.min = fmtDate(min); endDate.max = fmtDate(max);
+}
+
+function populateSectors(data){
+  const sel = document.getElementById('sectorSelect');
+  const sectors = Array.from(new Set(data.map(d=>d.sector))).sort();
+  sel.innerHTML = `<option value="__all__">All sectors</option>` + sectors.map(s=>`<option>${s}</option>`).join('');
+}
+
+function getFilters(){
+  const sector = document.getElementById('sectorSelect').value;
+  const s = document.getElementById('startDate').value; const e = document.getElementById('endDate').value;
+  const start = s ? new Date(s) : null; const end = e ? new Date(e) : null;
+  return { sector, start, end };
+}
+
+function filterData(){
+  const { sector, start, end } = getFilters();
+  return currentData.filter(r=>{
+    const inSector = sector === '__all__' ? true : r.sector === sector;
+    const d = new Date(r.date);
+    const inStart = start ? d >= start : true;
+    const inEnd = end ? d <= end : true;
+    return inSector && inStart && inEnd;
+  });
+}
+
+function groupByDate(data, key, reducer='avg'){
+  const map = {};
+  data.forEach(r=>{
+    const k = r.date; const v = Number(r[key])||0;
+    if(!(k in map)) map[k] = { sum:0, count:0 };
+    map[k].sum += v; map[k].count += 1;
+  });
+  const labels = Object.keys(map).sort();
+  const values = labels.map(k => reducer==='avg' ? +(map[k].sum/map[k].count).toFixed(2) : map[k].sum);
+  return { labels, values };
+}
+
+function groupByCategory(data, catKey, valKey, reducer='sum'){
+  const map = {};
+  data.forEach(r=>{
+    const k = String(r[catKey]); const v = Number(r[valKey])||0;
+    if(!(k in map)) map[k] = { sum:0, count:0 };
+    map[k].sum += v; map[k].count += 1;
+  });
+  const labels = Object.keys(map).sort();
+  const values = labels.map(k => reducer==='avg' ? +(map[k].sum/map[k].count).toFixed(2) : map[k].sum);
+  return { labels, values };
+}
+
+function chartOptions(hasAxes=true){
+  const base = { plugins:{ legend:{ labels:{ color:'#fff' } }, tooltip:{ enabled:true } }, maintainAspectRatio:false, responsive:true };
+  if(!hasAxes) return base;
+  base.scales = {
+    x:{ ticks:{ color:'#fff' }, grid:{ color:'rgba(255,255,255,0.2)' } },
+    y:{ ticks:{ color:'#fff' }, grid:{ color:'rgba(255,255,255,0.2)' }, beginAtZero:true }
+  };
+  return base;
+}
+
+function destroyCharts(){ Object.keys(charts).forEach(k=>{ if(charts[k]){ charts[k].destroy(); charts[k]=null; } }); }
+
+/* ---------- Rendering ---------- */
+function updateSummary(filtered){
+  if(!filtered.length){ summaryText.textContent = 'No data in the selected filters.'; return; }
+  const sectors = new Set(filtered.map(d=>d.sector));
+  const dates = filtered.map(d=>new Date(d.date));
+  const min = new Date(Math.min.apply(null, dates));
+  const max = new Date(Math.max.apply(null, dates));
+  const inv = filtered.reduce((a,b)=>a + (Number(b.investment)||0), 0);
+  summaryText.textContent = `Records: ${filtered.length} | Sectors: ${sectors.size} | Range: ${fmtDate(min)} → ${fmtDate(max)} | Total Investment: $${inv.toFixed(0)}M`;
+}
+
+function renderCharts(){
+  const filtered = filterData();
+  updateSummary(filtered);
+  destroyCharts();
+
+  // Adoption over time (average per date)
+  const adoptAgg = groupByDate(filtered, 'adoption', 'avg');
+  charts.adoption = new Chart(document.getElementById('adoptionChart').getContext('2d'), {
+    type:'line',
+    data:{ labels: adoptAgg.labels, datasets:[{ label:'Adoption % (avg)', data: adoptAgg.values, borderColor:'#7cf6ff', backgroundColor:'rgba(124,246,255,0.15)', fill:true, tension:0.25 }] },
+    options: chartOptions(true)
+  });
+
+  // Investment over time (sum per date)
+  const invAgg = groupByDate(filtered, 'investment', 'sum');
+  charts.investment = new Chart(document.getElementById('investmentChart').getContext('2d'), {
+    type:'bar',
+    data:{ labels: invAgg.labels, datasets:[{ label:'Investment (Million USD)', data: invAgg.values, backgroundColor:'#00ff88', borderColor:'#00ff88' }] },
+    options: chartOptions(true)
+  });
+
+  // Sector share by total investment (pie)
+  const sectorAgg = groupByCategory(filtered, 'sector', 'investment', 'sum');
+  charts.sectorShare = new Chart(document.getElementById('sectorShareChart').getContext('2d'), {
+    type:'pie', data:{ labels: sectorAgg.labels, datasets:[{ data: sectorAgg.values }] }, options: chartOptions(false)
+  });
+
+  // Readiness average by date (line)
+  const readyAgg = groupByDate(filtered, 'readiness', 'avg');
+  charts.readiness = new Chart(document.getElementById('readinessChart').getContext('2d'), {
+    type:'line', data:{ labels: readyAgg.labels, datasets:[{ label:'Readiness (avg)', data: readyAgg.values, borderColor:'#c7f36f', backgroundColor:'rgba(199,243,111,0.15)', fill:true, tension:0.25 }] }, options: chartOptions(true)
+  });
+
+  // Use case distribution by total investment (doughnut)
+  const ucAgg = groupByCategory(filtered, 'usecase', 'investment', 'sum');
+  charts.usecase = new Chart(document.getElementById('usecaseChart').getContext('2d'), {
+    type:'doughnut', data:{ labels: ucAgg.labels, datasets:[{ data: ucAgg.values }] }, options: chartOptions(false)
+  });
+}
+
+/* ---------- Events & Data Loading ---------- */
+const sectorSelect = document.getElementById('sectorSelect');
+const startDate = document.getElementById('startDate');
+const endDate = document.getElementById('endDate');
+const applyBtn = document.getElementById('applyBtn');
+const resetBtn = document.getElementById('resetBtn');
+const summaryText = document.getElementById('summaryText');
+
+document.getElementById('demoBtn').addEventListener('click', ()=>{
+  currentData = demoData.slice();
+  populateSectors(currentData);
+  setDateBounds(currentData);
+  renderCharts();
+});
+
+sectorSelect.addEventListener('change', renderCharts);
+applyBtn.addEventListener('click', renderCharts);
+
+resetBtn.addEventListener('click', ()=>{
+  sectorSelect.value='__all__';
+  setDateBounds(currentData);
+  renderCharts();
+});
+
+// Excel upload
+function normalizeRow(r){
+  const o = {}; for(const k in r){ o[k.toString().toLowerCase()] = r[k]; }
+  return {
+    date: o.date || o['Date'] || o['DATE'],
+    sector: o.sector,
+    adoption: Number(o.adoption)||0,
+    investment: Number(o.investment)||0,
+    readiness: Number(o.readiness)||0,
+    usecase: o.usecase || ''
+  };
+}
+
+document.getElementById('fileInput').addEventListener('change', e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    const wb = XLSX.read(new Uint8Array(evt.target.result), { type:'array' });
+    const sheet = wb.Sheets[wb.SheetNames[0]];
+    let rows = XLSX.utils.sheet_to_json(sheet);
+    rows = rows.map(normalizeRow).filter(r=>r.date && r.sector);
+    currentData = rows;
+    populateSectors(currentData);
+    setDateBounds(currentData);
+    renderCharts();
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+// Auto-load demo on start
+window.addEventListener('DOMContentLoaded', ()=>{ document.getElementById('demoBtn').click(); });
+</script>
+</body>
+</html>
